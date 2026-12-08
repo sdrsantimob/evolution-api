@@ -19,14 +19,14 @@ COPY ./src ./src
 COPY ./public ./public
 COPY ./prisma ./prisma
 COPY ./manager ./manager
-COPY ./.env.example ./.env
 COPY ./runWithProvider.js ./
 
 COPY ./Docker ./Docker
 
 RUN chmod +x ./Docker/scripts/* && dos2unix ./Docker/scripts/*
 
-RUN ./Docker/scripts/generate_database.sh
+# Sem .env na imagem (SEG-129): o provedor do banco vai explícito, como o .env de exemplo dizia.
+RUN DOCKER_ENV=true DATABASE_PROVIDER=postgresql ./Docker/scripts/generate_database.sh
 
 RUN npm run build
 
@@ -48,13 +48,17 @@ COPY --from=builder /evolution/dist ./dist
 COPY --from=builder /evolution/prisma ./prisma
 COPY --from=builder /evolution/manager ./manager
 COPY --from=builder /evolution/public ./public
-COPY --from=builder /evolution/.env ./.env
 COPY --from=builder /evolution/Docker ./Docker
 COPY --from=builder /evolution/runWithProvider.js ./runWithProvider.js
 COPY --from=builder /evolution/tsup.config.ts ./tsup.config.ts
 
 ENV DOCKER_ENV=true
 
+# Padrões de operação sem segredo (SEG-129): carregados pelo dotenv, que não
+# sobrescreve o que o serviço define. A imagem não leva o .env de exemplo.
+ENV DOTENV_CONFIG_PATH=/evolution/Docker/padroes-imagem.conf
+
 EXPOSE 8080
 
-ENTRYPOINT ["/bin/bash", "-c", ". ./Docker/scripts/deploy_database.sh && npm run start:prod" ]
+# Sem chave própria (AUTHENTICATION_API_KEY), o contêiner recusa subir.
+ENTRYPOINT ["/bin/bash", "-c", "./Docker/scripts/conferir_chave.sh && export NODE_OPTIONS=\"--require dotenv/config ${NODE_OPTIONS:-}\" && . ./Docker/scripts/deploy_database.sh && npm run start:prod" ]

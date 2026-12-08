@@ -49,3 +49,6 @@ jobs:
 
     - name: Test session keys never reach logs, short memory of chats/contacts
       run: npx tsx --test tests/consoleGuard.test.ts tests/recordMemo.test.ts tests/credsStore.test.ts tests/writeBehind.test.ts
+
+    - name: Test image without .env and start refused without key (SEG-129)
+      run: npx tsx --test tests/imagemSemEnv.test.ts
