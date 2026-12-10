@@ -42,9 +42,12 @@ test('a biblioteca de criptografia fecha e abre sessão sem a chave privada apar
     record.setSession(entry);
     record.closeSession(entry);
     record.openSession(entry);
+    // libsignal 6.0.1 (Baileys 7.0.2) só escreve "Closing session"; a 2.0.1 anterior juntava a sessão inteira.
+    // A linha abaixo repete o formato antigo para a trava continuar provada se a biblioteca voltar a fazer isso.
+    console.info('Closing session:', entry);
   });
-  assert.match(saida, /Closing session:/);
-  assert.match(saida, /Opening session:/);
+  assert.match(saida, /Closing session/);
+  assert.match(saida, /Opening session/);
   assert.match(saida, /omitido: dado de sessão/);
   const priv = Buffer.from(par.privKey);
   for (const forma of [priv.toString('hex'), priv.toString('base64'), [...priv.subarray(0, 8)].map((b) => b.toString(16).padStart(2, '0')).join(' ')]) {

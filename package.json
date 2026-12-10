@@ -6,9 +6,9 @@
   "type": "commonjs",
   "scripts": {
     "build": "tsc --noEmit && tsup",
-    "start": "tsx ./src/main.ts",
+    "start": "tsx --conditions=import ./src/main.ts",
     "start:prod": "node dist/main",
-    "dev:server": "tsx watch ./src/main.ts",
+    "dev:server": "tsx watch --conditions=import ./src/main.ts",
     "test": "tsx watch ./test/all.test.ts",
     "lint": "eslint --fix --ext .ts src",
     "lint:check": "eslint --ext .ts src",
@@ -77,7 +77,7 @@
     "amqplib": "^0.10.5",
     "audio-decode": "^2.2.3",
     "axios": "^1.7.9",
-    "baileys": "7.0.0-rc.9",
+    "baileys": "7.0.2",
     "class-validator": "^0.14.1",
     "compression": "^1.7.5",
     "cors": "^2.8.5",
@@ -98,7 +98,7 @@
     "jsonwebtoken": "^9.0.2",
     "kafkajs": "^2.2.4",
     "libphonenumber-js": "^1.12.25",
-    "link-preview-js": "^3.0.13",
+    "link-preview-js": "^4.0.4",
     "long": "^5.2.3",
     "mediainfo.js": "^0.3.4",
     "mime": "^4.0.0",
@@ -117,7 +117,7 @@
     "qrcode-terminal": "^0.12.0",
     "redis": "^4.7.0",
     "rxjs": "^7.8.2",
-    "sharp": "^0.34.2",
+    "sharp": "^0.35.6",
     "socket.io": "^4.8.1",
     "socket.io-client": "^4.8.1",
     "socks-proxy-agent": "^8.0.5",
@@ -154,5 +154,19 @@
     "tsconfig-paths": "^4.2.0",
     "tsx": "^4.20.5",
     "typescript": "^5.7.2"
+  },
+  "overrides": {
+    "ws": "^8.23.2",
+    "decode-uri-component": "^0.5.1",
+    "@figuro/chatwoot-sdk": {
+      "axios": "^1.22.0"
+    },
+    "openai": {
+      "zod": "^4.6.7"
+    },
+    "@prisma/config": {
+      "effect": "^3.22.1",
+      "deepmerge-ts": "^8.0.0"
+    }
   }
 }

@@ -42,13 +42,13 @@ jobs:
       run: npm run build
 
     - name: Test history phone pairing (WA-34)
-      run: npx tsx --test tests/historyPhoneByLid.test.ts
+      run: npx tsx --conditions=import --test tests/historyPhoneByLid.test.ts
 
     - name: Test lid lookup, one number at a time (WA-37)
-      run: npx tsx --test tests/lidLookup.test.ts tests/sentryScrub.test.ts tests/groupHistoryRequest.test.ts tests/historySyncCapabilities.test.ts
+      run: npx tsx --conditions=import --test tests/lidLookup.test.ts tests/sentryScrub.test.ts tests/groupHistoryRequest.test.ts tests/historySyncCapabilities.test.ts
 
     - name: Test session keys never reach logs, short memory of chats/contacts
-      run: npx tsx --test tests/consoleGuard.test.ts tests/recordMemo.test.ts tests/credsStore.test.ts tests/writeBehind.test.ts
+      run: npx tsx --conditions=import --test tests/consoleGuard.test.ts tests/recordMemo.test.ts tests/credsStore.test.ts tests/writeBehind.test.ts
 
     - name: Test image without .env and start refused without key (SEG-129)
-      run: npx tsx --test tests/imagemSemEnv.test.ts
+      run: npx tsx --conditions=import --test tests/imagemSemEnv.test.ts
