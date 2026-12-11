@@ -1,0 +1,31 @@
+# Alarme diário de dependências — [SEG-33] · [SEG-123] · CHK-SEG-085/086.
+#
+# Falha nova é publicada sem aviso (React2Shell, dez/2025: tentativas de ataque
+# nas primeiras horas). O passo do `test` só pega no PR seguinte; este roda todo
+# dia mesmo sem PR. Falha alta ou crítica pinta a execução de vermelho e o
+# GitHub avisa o dono do repositório por e-mail. Prazo: crítica no mesmo dia,
+# alta em até 7 dias (lista oficial, CHK-SEG-087).
+#
+# Só lê o package-lock da `main` e pergunta ao registro público do npm.
+name: dependencias-diario
+
+on:
+  schedule:
+    - cron: '17 10 * * *' # 07:17 em Brasília
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  alarme:
+    name: dependências sem falha alta ou crítica
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Conferir dependências (npm audit)
+        run: node scripts/ci/alarme-dependencias.js
