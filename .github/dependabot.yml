@@ -1,0 +1,27 @@
+# Atualizações controladas de dependências (npm) e das próprias GitHub Actions.
+# Semanal, PRs agrupados pra reduzir ruído. Merge só depois da CI (Check Code Quality) passar.
+# [SEG-33] Atenção: merge na main publica o conector em produção sozinho (Railway) —
+# PR de dependência do conector passa pelo mesmo ensaio de qualquer mudança nele.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      # Agrupa minor/patch num PR só; major vem separado pra revisão individual.
+      npm-minor-patch:
+        update-types: ["minor", "patch"]
+    commit-message:
+      prefix: "chore(deps)"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "chore(ci)"

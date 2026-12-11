@@ -31,6 +31,9 @@ jobs:
 
     - name: Install packages
       run: npm ci
+
+    - name: Dependências sem falha alta ou crítica (SEG-33)
+      run: node scripts/ci/alarme-dependencias.js
     
     - name: Check linting
       run: npm run lint:check
